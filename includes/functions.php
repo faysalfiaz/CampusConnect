@@ -137,7 +137,7 @@ function get(string $k, string $d = ''): string {
     return trim((string) ($_GET[$k] ?? $d));
 }
 function valid_password(string $p): bool {
-    return $p !== '';
+    return strlen($p) >= 8;
 }
 
 /* ---------- Secure upload (images only by default) ---------- */

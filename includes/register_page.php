@@ -21,6 +21,7 @@ if (is_post()) {
     // Only rule: every box must be filled. No email, ID or domain checking.
     foreach ($fields as $k => $lbl) if ($f[$k] === '') { $errors[] = 'Please fill in every box.'; break; }
     if ($pw === '' && !$errors) $errors[] = 'Please fill in every box.';
+    if (!$errors && !valid_password($pw)) $errors[] = 'Password must be at least 8 characters.';
     if (!$errors && val('SELECT id FROM users WHERE email=? AND role=?', [$f['email'], $role])) $errors[] = 'This email is already registered. Try signing in.';
     if (!$errors && $role === 'student' && val('SELECT id FROM students WHERE student_code=?', [$f['student_code']])) $errors[] = 'This Student ID is already used.';
     if (!$errors && $role === 'club' && val('SELECT id FROM clubs WHERE name=? OR official_email=?', [$f['name'], $f['email']])) $errors[] = 'An account with this name or email already exists.';
