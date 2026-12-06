@@ -8,7 +8,8 @@ $comments = rows("SELECT c.*, s.full_name FROM post_comments c JOIN students s O
     <div class="d-flex align-items-center gap-2 mb-2">
       <?php if ($p['club_logo']): ?><img class="club-logo" src="<?= url($p['club_logo']) ?>" alt=""><?php else: ?><span class="club-logo"><?= e(mb_substr($p['club_name'], 0, 1)) ?></span><?php endif; ?>
       <div><a class="fw-semibold text-decoration-none" href="<?= url('student/clubs.php?id=' . (int) $p['club_id']) ?>"><?= e($p['club_name']) ?></a><?php if (($p['club_type'] ?? 'club') === 'department'): ?> <span class="badge bg-info">Department</span><?php endif; ?>
-        <div class="small text-muted"><?= dt($p['published_at']) ?><?= $p['category'] ? ' · ' . e($p['category']) : '' ?></div></div>
+                <div class="small text-muted"><?= dt($p['published_at']) ?><?= $p['category'] ? ' · ' . e($p['category']) : '' ?></div></div>
+      <?php if (!empty($fmMode)) { $fmType = 'post'; $fmId = $p['id']; include __DIR__ . '/feed_menu.php'; } ?>
     </div>
     <h5><?= e($p['title']) ?></h5>
     <p class="mb-2" style="white-space:pre-line"><?= e($p['description']) ?></p>
@@ -18,7 +19,7 @@ $comments = rows("SELECT c.*, s.full_name FROM post_comments c JOIN students s O
     <?php if ($p['extra_info']): ?><p class="small mb-2"><?= e($p['extra_info']) ?></p><?php endif; ?>
     <?php if ($p['attachment']): ?><a class="small" href="<?= url($p['attachment']) ?>" target="_blank" rel="noopener"><i class="bi bi-paperclip"></i> Attachment</a><?php endif; ?>
   </div>
-  <?php if ($p['image']): ?><img class="post-img" src="<?= url($p['image']) ?>" alt="Post image"><?php endif; ?>
+    <?php if ($p['image']): ?><img class="post-img" src="<?= url($p['image']) ?>" alt="Post image" style="display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:rgba(127,127,127,.12)"><?php endif; ?>
   <div class="card-body pt-2">
     <div class="d-flex gap-3 mb-2">
       <button class="btn btn-sm btn-link text-decoration-none like-btn <?= $p['liked'] ? 'liked' : '' ?>" data-id="<?= (int) $p['id'] ?>"><i class="bi bi-heart<?= $p['liked'] ? '-fill' : '' ?>"></i> <span class="count"><?= (int) $p['likes'] ?></span></button>
