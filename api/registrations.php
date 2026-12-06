@@ -11,8 +11,11 @@ if ($a === 'register') {
     $existing = row('SELECT * FROM event_registrations WHERE event_id=? AND user_id=?', [$eid, $uid]);
     $eligibleDept = trim((string) ($ev['eligible_dept'] ?? ''));
     $stuDept = trim((string) ($stu['department'] ?? ''));
+    // eligible_dept may list several departments, e.g. "CSE / EEE", "CSE, EEE", "CSE and EEE"
+    $okDept = ($eligibleDept === '' || in_array(strtolower($eligibleDept), ['all', 'any'], true));
+    foreach (preg_split('/\s*(?:\/|,|;|\||&|\band\b)\s*/i', $eligibleDept) as $d) if (trim($d) !== '' && strcasecmp(trim($d), $stuDept) === 0) $okDept = true;
     if (time() > strtotime($ev['registration_deadline']) || time() > $end) flash('error', 'Registration is closed for this event.');
-    elseif ($eligibleDept !== '' && !in_array(strtolower($eligibleDept), ['all', 'any'], true) && strcasecmp($eligibleDept, $stuDept) !== 0) flash('error', 'This event is only for ' . $ev['eligible_dept'] . ' students.');
+    elseif (!$okDept) flash('error', 'This event is only for ' . $ev['eligible_dept'] . ' students.');
     elseif ($existing && $existing['status'] !== 'cancelled') flash('error', 'You are already registered.');
     else {
         // Lock the event row so two simultaneous registrations cannot both take the last seat.
