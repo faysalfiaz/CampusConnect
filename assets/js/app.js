@@ -56,6 +56,25 @@
         }
       });
     }
+    var hide = e.target.closest(".feed-hide");
+    if (hide) {
+      e.preventDefault();
+      if (
+        hide.dataset.action === "remove" &&
+        !confirm("Remove this from your feed?")
+      )
+        return;
+      ajax("api/feed-hide.php", {
+        type: hide.dataset.type,
+        id: hide.dataset.id,
+        action: hide.dataset.action,
+      }).then(function (j) {
+        if (!j.ok) return;
+        var card = hide.closest(".post-card");
+        if (card) card.remove();
+      });
+      return;
+    }
     var save = e.target.closest(".save-btn");
     if (save) {
       ajax("api/saves.php", { post_id: save.dataset.id }).then(function (j) {
