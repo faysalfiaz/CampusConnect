@@ -3,7 +3,7 @@
 $u = user();
 $theme = $theme ?? $portal;
 $menus = [
- 'student' => [['student/dashboard.php','speedometer2','Dashboard'],['student/feed.php','newspaper','Feed'],['student/clubs.php','people','Clubs'],['student/events.php','calendar-event','Events'],['student/calendar.php','calendar3','Calendar'],['student/registrations.php','journal-check','My Registrations'],['student/tickets.php','qr-code','Tickets & Attendance'],['student/certificates.php','award','Certificates'],['student/feedback.php','star','My Feedback'],['student/saved.php','bookmark','Saved Posts'],['student/notices.php','megaphone','Notices'],['student/profile.php','person-circle','Profile & Activity']],
+ 'student' => [['student/dashboard.php','speedometer2','Dashboard'],['student/feed.php','newspaper','Feed'],['student/clubs.php','people','Clubs'],['student/events.php','calendar-event','Events'],['student/calendar.php','calendar3','Calendar'],['student/registrations.php','journal-check','My Registrations'],['student/tickets.php','qr-code','Tickets & Attendance'],['student/certificates.php','award','Certificates'],['student/feedback.php','star','My Feedback'],['student/saved.php','bookmark','Saved Posts'],['student/archive.php','archive','Archive'],['student/notices.php','megaphone','Notices'],['student/profile.php','person-circle','Profile & Activity']],
  'club' => [['club/dashboard.php','speedometer2','Dashboard'],['club/profile.php','building','Club Profile'],['club/executives.php','award','Executives'],['club/members.php','people','Members'],['club/posts.php','file-earmark-text','Posts'],['club/create-post.php','plus-circle','New Post'],['club/events.php','calendar-event','Events'],['club/create-event.php','calendar-plus','New Event'],['club/approvals.php','clipboard-check','Approvals & Feedback'],['club/feedback.php','star','Event Feedback'],['club/settings.php','gear','Settings']],
  'admin' => [['admin/dashboard.php','speedometer2','Dashboard'],['admin/posts.php','file-earmark-check','Post Approvals'],['admin/events.php','calendar-check','Event Approvals'],['admin/clubs.php','building','Clubs'],['admin/club-emails.php','envelope-check','Club Emails'],['admin/students.php','mortarboard','Students'],['admin/comments.php','chat-dots','Comments & Reports'],['admin/notices.php','megaphone','Notices'],['admin/venues.php','geo-alt','Venues'],['admin/analytics.php','graph-up','Analytics'],['admin/logs.php','clock-history','Activity Logs'],['admin/settings.php','gear','Settings']],
 ];
@@ -18,8 +18,24 @@ $cur = ltrim(str_replace(BASE_URL, '', parse_url($_SERVER['REQUEST_URI'], PHP_UR
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="<?= url('assets/css/style.css') ?>" rel="stylesheet">
+<link href="<?= url('assets/css/style.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>" rel="stylesheet">
 <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('ccp-theme') || 'light');</script>
+<style>
+  .post-card { max-width: 640px; }
+  .post-card .card-body { padding: 0.6rem 0.9rem !important; }
+  .post-card h5 { font-size: 1rem; margin-bottom: 0.25rem; }
+  .post-card h5 + p {
+    font-size: 0.85rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal !important;
+  }
+  .post-card img.post-img { max-height: 180px !important; }
+  .post-card .club-logo { width: 34px; height: 34px; }
+</style>
 </head>
 <body>
 <nav class="navbar topbar sticky-top px-3">
